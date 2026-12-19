@@ -98,6 +98,7 @@ h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 10px}
 .t h3{margin:0;font-size:18px}.t .v{color:var(--mut);font-size:13px}
 .t p{grid-column:1/-1;margin:0;color:var(--mut);font-size:15px}
 .t .tags{grid-column:1/-1;font-size:12px;color:var(--line)}
+.t .gal{grid-column:1/-1;font-weight:700;text-decoration:none;font-size:14px}.t .gal:hover{text-decoration:underline}
 .st{font-size:12px;font-weight:700;color:#5fd38d}.st.soon{color:var(--mut)}
 </style>
 <section id="tools"><div class="wrap">
@@ -166,7 +167,7 @@ function render(){
   document.querySelectorAll("[data-t]").forEach(e=>{const v=t[e.dataset.t];if(typeof v==="string")e.textContent=v});
   $("feats").innerHTML=t.feats.map(([a,b])=>`<div class="f"><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join("");
   $("faqs").innerHTML=t.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
-  $("tg").innerHTML=tools.map(x=>{const ok=x.package&&x.package.url;return `<div class="t"><img src="assets/${esc(x.id)}.png" alt="" onerror="this.src='assets/icon.png'"><div><h3>${esc(x.name)}</h3><div class="v">v${esc(x.version)} · <span class="st ${ok?"":"soon"}">${ok?t.inst:t.soon}</span></div></div><p>${esc(x.summary)}</p><div class="tags">${(x.daw||[]).map(d=>esc(DAW[d]||d)).join(" · ")}</div></div>`}).join("");
+  $("tg").innerHTML=tools.map(x=>{const ok=x.package&&x.package.url;return `<div class="t"><img src="assets/${esc(x.id)}.png" alt="" onerror="this.src='assets/icon.png'"><div><h3>${esc(x.name)}</h3><div class="v">v${esc(x.version)} · <span class="st ${ok?"":"soon"}">${ok?t.inst:t.soon}</span></div></div><p>${esc(x.summary)}</p><div class="tags">${(x.daw||[]).map(d=>esc(DAW[d]||d)).join(" · ")}</div>${x.galerie?`<a class="gal" href="${esc(x.galerie)}">${L==="en"?"Preview all plugins →":"Vorschau aller Plugins →"}</a>`:""}</div>`}).join("");
   $("mini").innerHTML=tools.slice(0,4).map((x,i)=>`<div class="mini"><img src="assets/${esc(x.id)}.png" alt="" onerror="this.src='assets/icon.png'"><div><b>${esc(x.name)}</b>v${esc(x.version)}</div><em class="${i%2?"g":""}">${i%2?"✔":"⬇"}</em></div>`).join("");
   $("am").innerHTML=[0,3,5,10,20].map(v=>`<button type="button" data-v="${v}" class="${v===amt?"on":""}">${v} €</button>`).join("");
   $("go").textContent=amt>0?t.goN(amt):t.go0;

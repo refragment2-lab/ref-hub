@@ -130,7 +130,8 @@
       "released": "2026-12-19",
       "changelog": "v1.0.0 (2026-12-19, RE:F Hub)\n- Erste Veroeffentlichung im RE:F Hub, Ableton-Hinweise in LIESMICH.",
       "vst3_subdir": "REF-MixMastering-v1",
-      "platz_gb": 0.3
+      "platz_gb": 0.3,
+      "galerie": "ref-mixmastering.html"
     },
     {
       "id": "spectrum-emitter",
