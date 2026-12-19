@@ -111,13 +111,26 @@
         "fl",
         "ableton"
       ],
-      "summary": "Kanal-Plugins je Instrumenttyp plus Master-Plugin mit fertiger Chain.",
+      "summary": "13 Mix-Plugins (Kick, Bass, Vocal, Synth … + Master) mit Pro-Q-artigem EQ, Gruppen-Abstimmung und Master-Chain mit LUFS/True Peak. VST3 für FL Studio und Ableton.",
       "icon": "icons/ref-mixmastering.png",
       "tags": [
         "mixing",
         "mastering",
-        "chain"
-      ]
+        "eq",
+        "lufs",
+        "chain",
+        "ableton"
+      ],
+      "package": {
+        "url": "https://raw.githubusercontent.com/refragment2-lab/ref-hub/main/pakete/REF-MixMastering-v1.0.0.zip",
+        "file": "REF-MixMastering-v1.0.0.zip",
+        "sha256": "c395a34a034206e80affd38bdeea64825cb97df7a6724b20ba7f3e29edfcf2e4",
+        "size": 39401554
+      },
+      "released": "2026-12-19",
+      "changelog": "v1.0.0 (2026-12-19, RE:F Hub)\n- Erste Veroeffentlichung im RE:F Hub, Ableton-Hinweise in LIESMICH.",
+      "vst3_subdir": "REF-MixMastering-v1",
+      "platz_gb": 0.3
     },
     {
       "id": "spectrum-emitter",

@@ -199,6 +199,8 @@ def install(tool, settings, progress=None, cancel=lambda: False, ask=None):
 def install_vst3(tool, dest, settings, ask=None):
     """Kopiert *.vst3-Bundles aus dem Paket (Ordner VST3/ oder laut Katalog) in den VST3-Ordner."""
     vdir = settings.path("vst3_dir")
+    if tool.get("vst3_subdir"):                    # z. B. VST3\REF-MixMastering-v1 (wie der eigene Installer)
+        vdir = os.path.join(vdir, tool["vst3_subdir"])
     names = tool.get("vst3") or []
     bundles = []
     for root, dirs, _ in os.walk(dest):
@@ -227,6 +229,7 @@ def install_vst3(tool, dest, settings, ask=None):
     if plan:
         try:
             for b, t, h in plan:
+                os.makedirs(os.path.dirname(t), exist_ok=True)
                 shutil.copytree(b, t)
                 done[os.path.basename(t)] = {"ziel": t, "hash": h}
         except PermissionError:
@@ -255,7 +258,8 @@ def _elevated_copy(pairs):
     """Kopiert per PowerShell mit UAC-Abfrage (nur neue Ziele, -Recurse, kein Überschreiben)."""
     if not pairs:
         return
-    lines = [f"Copy-Item -LiteralPath '{s}' -Destination '{t}' -Recurse" for s, t in pairs if "'" not in s + t]
+    lines = [f"New-Item -ItemType Directory -Force -Path '{os.path.dirname(t)}' | Out-Null; "
+             f"Copy-Item -LiteralPath '{s}' -Destination '{t}' -Recurse" for s, t in pairs if "'" not in s + t]
     script = os.path.join(tempfile.gettempdir(), "refhub_vst3_copy.ps1")
     with open(script, "w", encoding="utf-8-sig") as f:
         f.write("\r\n".join(lines))
