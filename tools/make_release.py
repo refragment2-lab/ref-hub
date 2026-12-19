@@ -8,15 +8,15 @@ Beispiele:
   python make_release.py --id kickbasslink --name KickBassLink --version 2.0.0 --src "C:\\...\\KickBassLink-v2" ^
       --type vst3 --vst3-from build --docs LIESMICH.txt CHANGELOG.txt --daw fl ableton --category VST
 
-Danach: ZIP bei GitHub als Release-Datei hochladen (Tag = <id>-v<version>) und catalog.json committen.
-Gibt es das Programm 'gh', erledigt --upload das automatisch.
+Danach: in GitHub Desktop Commit + Push – die ZIP liegt im Ordner pakete/, catalog.json ist schon angepasst.
+(ZIPs über 90 MB gehen so nicht – dafür --upload mit dem Programm 'gh' als GitHub-Release.)
 """
 import os, sys, json, zipfile, hashlib, argparse, fnmatch, subprocess, shutil, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CATALOG = os.path.join(ROOT, "catalog", "catalog.json")
-OUTDIR = os.path.join(ROOT, "dist", "releases")
+OUTDIR = os.path.join(ROOT, "pakete")          # wird mit GitHub Desktop hochgeladen – kein Release nötig
 REPO = "refragment2-lab/ref-hub"
 EXCLUDE = [".venv*", "build", "__pycache__", "models", "Ausgabe", "*_log.txt", ".git", "*.zip", "*.pyc",
            "WEITERMACHEN.md", "Tests", "*.teil", "dist"]
@@ -82,7 +82,7 @@ def update_catalog(a, zpath, sha, size):
     if entry is None:
         entry = {"id": a.id}; cat["tools"].append(entry)
     entry.update({"name": a.name, "version": a.version, "type": a.type,
-                  "package": {"url": f"https://github.com/{REPO}/releases/download/{tag}/{fname}",
+                  "package": {"url": f"https://raw.githubusercontent.com/{REPO}/main/pakete/{fname}",
                               "file": fname, "sha256": sha, "size": size},
                   "released": datetime.date.today().isoformat()})
     for k in ("start", "setup", "summary", "category", "homepage", "changelog"):
@@ -121,6 +121,8 @@ def main():
     print(f"[1/3] Packe {a.name} v{a.version} …")
     zpath, sha, size, n = build_zip(a)
     print(f"      {n} Dateien, {size/1e6:.2f} MB  ->  {zpath}")
+    if size > 90e6 and not a.upload:
+        print("      ACHTUNG: über 90 MB – GitHub nimmt das im Projekt nicht an. Bitte mit --upload als Release hochladen.")
     print("[2/3] Aktualisiere catalog.json …")
     tag = update_catalog(a, zpath, sha, size)
     print(f"      Tag: {tag}   SHA256: {sha[:16]}…")
@@ -132,8 +134,8 @@ def main():
                         "--notes", a.changelog or a.summary or "", "--latest=false"], check=True)
         print("      Danach catalog.json committen und pushen (oder GitHub Desktop: Commit + Push).")
     else:
-        print(f"[3/3] Jetzt bei GitHub: Releases › Draft a new release › Tag „{tag}“ › ZIP hineinziehen › Publish.")
-        print("      Danach catalog.json hochladen/committen.")
+        print("[3/3] Fertig. Jetzt in GitHub Desktop: Summary eintippen › Commit to main › Push origin.")
+        print("      Damit gehen ZIP (Ordner pakete) und catalog.json zusammen online – alle Hubs sehen das Update.")
 
 
 if __name__ == "__main__":

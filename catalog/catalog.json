@@ -16,7 +16,7 @@
       "version": "1.0.1",
       "type": "portable",
       "package": {
-        "url": "https://github.com/refragment2-lab/ref-hub/releases/download/stemsplitter-v1.0.1/StemSplitter-v1.0.1.zip",
+        "url": "https://raw.githubusercontent.com/refragment2-lab/ref-hub/main/pakete/StemSplitter-v1.0.1.zip",
         "file": "StemSplitter-v1.0.1.zip",
         "sha256": "30f479549792e75cf34592da8ad9f656c9c3d034e8657909a1dcd55a5378ba83",
         "size": 20722
@@ -59,7 +59,7 @@
       "version": "1.0.0",
       "type": "html",
       "package": {
-        "url": "https://github.com/refragment2-lab/ref-hub/releases/download/bpm-rechner-v1.0.0/BPM-Delay-Rechner-v1.0.0.zip",
+        "url": "https://raw.githubusercontent.com/refragment2-lab/ref-hub/main/pakete/BPM-Delay-Rechner-v1.0.0.zip",
         "file": "BPM-Delay-Rechner-v1.0.0.zip",
         "sha256": "9f6a403670f08036e2225c7afd5008f18b3811602a8f9b60549976dc6f9220ba",
         "size": 4644

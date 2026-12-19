@@ -51,8 +51,10 @@ def download(tool, settings, progress=None, cancel=lambda: False):
     base = tool.get("_base") or settings["catalog_url"]
     if not base.startswith(("http://", "https://")):
         # Testmodus mit lokalem Katalog: Paket aus <Projekt>\dist\releases nehmen, falls vorhanden
-        local = os.path.join(os.path.dirname(os.path.dirname(base)), "dist", "releases", name)
-        if os.path.isfile(local):
+        root = os.path.dirname(os.path.dirname(base))
+        local = next((c for c in (os.path.join(root, "pakete", name), os.path.join(root, "dist", "releases", name))
+                      if os.path.isfile(c)), "")
+        if local:
             log.info("Testmodus: lokales Paket %s", local)
             url = local
     size = pkg.get("size") or 0
