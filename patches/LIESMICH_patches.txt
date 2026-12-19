@@ -1,0 +1,2 @@
+*.py-Dateien hier werden beim Start des Hubs geladen (alphabetisch). Ein Patch kann apply(fenster) enthalten.
+Dateien mit _ am Anfang werden ignoriert. Geladene Patches stehen unter "Ueber" und im Log.

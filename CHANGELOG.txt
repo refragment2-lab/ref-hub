@@ -1,0 +1,30 @@
+v1.0.1 (2026-12-18/19)
+- Eigener Ordner: Hauptknopf bleibt 'Starten', Update nur ueber ...-Menue mit Rueckfrage.
+- Neu: ...-Menue > 'Update vX ueberspringen' (erst eine neuere Version wird wieder angezeigt).
+- Neu: ...-Menue > 'Vorhandene Installation verwenden' (z. B. StemSplitter, der schon woanders liegt).
+  Der Hub startet diesen Ordner nur, schreibt/loescht dort nie etwas. 'Aus Hub austragen' laesst alles liegen.
+- Neu: Platzpruefung vor der Installation (StemSplitter braucht ca. 6 GB) mit klarer Meldung.
+- Neu: Fehlersuche zeigt Groesse des pip-Zwischenspeichers; SPEICHER_FREIGEBEN_pip.bat leert ihn nach Rueckfrage.
+- Karte zeigt immer die installierte Version ('Installiert: v1.0.1' bzw. 'Update: v1.0.0 -> v1.0.1').
+- Update: Desktop-Verknuepfungen werden automatisch auf die neue Version umgestellt.
+- Neu: ...-Menue > 'Aeltere Versionen': Ordner oeffnen oder alte Version entfernen
+  (nur unveraenderte Dateien; eigene Daten, VST3 und aktuelle Version bleiben).
+- Neu: ...-Menue > 'Desktop-Verknuepfung erstellen' (mit Tool-Icon). Beim Deinstallieren wird sie mit entfernt.
+- Neu: Fortschrittsbalken direkt im Installieren-Knopf: matt, fuellt sich orange, mit Prozent
+  (Herunterladen 0-70 %, Installieren 70-100 %).
+- Neu: BAUEN_UND_STARTEN_Hub.bat - ein Doppelklick baut die EXE neu und startet sie
+  (wartet, falls der Hub noch offen ist; startet bei Fehler NICHT die alte EXE).
+- build.bat: Schalter /auto (ohne Tastendruck am Ende).
+- Fix: Startfehler wurden still verschluckt (EXE oeffnete "nichts"). Neuer Startpunkt start.py
+  zeigt jeden Fehler als Meldung und schreibt RE-F_Hub_Fehler.txt neben die EXE.
+- Fix: Nach einem Absturz blieb die Sperre "laeuft bereits" fuer immer bestehen (jetzt 30 s).
+- Neu: TEST_Hub_Start.bat (Starttest mit sichtbarer Fehlerausgabe).
+- Neu: Einstellungen > Aussehen: Startsound, Start-Logo und Seitenleisten-Logo per Datei waehlen,
+  Startsound anhoeren, 'Standard' legt die eigene Datei nur beiseite.
+- Neu: Leere Bibliothek erklaert sich selbst + Knopf 'Testmodus: Tool-Liste vom PC benutzen'
+  (installiert dann aus dist\releases, ganz ohne GitHub).
+
+v1.0.0 (2026-12-18)
+- Erste Version: Bibliothek mit Suche/Filtern, Installieren/Aktualisieren/Starten, Pruefen & Reparieren,
+  sichere Deinstallation, Fehlersuche, eigene Pfade mit Export/Import, Offline-Katalog,
+  Startbild + Startsound, austauschbare Logos/Farben, Spenden-Dialog (0 EUR moeglich), Patch-Ordner.

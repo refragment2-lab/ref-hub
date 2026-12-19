@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "name": "RE:F Tools",
+  "hub": {
+    "version": "1.0.0",
+    "download": "https://github.com/refragment2-lab/ref-hub/releases/download/hub-v1.0.0/RE-F_Hub_Windows.zip",
+    "page": "https://refragment2-lab.github.io/ref-hub/"
+  },
+  "donate": {
+    "kofi": "https://ko-fi.com/ref0ref1ref2ref3"
+  },
+  "tools": [
+    {
+      "id": "stemsplitter",
+      "name": "StemSplitter",
+      "version": "1.0.1",
+      "type": "portable",
+      "package": {
+        "url": "https://github.com/refragment2-lab/ref-hub/releases/download/stemsplitter-v1.0.1/StemSplitter-v1.0.1.zip",
+        "file": "StemSplitter-v1.0.1.zip",
+        "sha256": "30f479549792e75cf34592da8ad9f656c9c3d034e8657909a1dcd55a5378ba83",
+        "size": 20722
+      },
+      "released": "2026-12-18",
+      "start": "START_StemSplitter.bat",
+      "setup": "INSTALL_StemSplitter.bat",
+      "summary": "Zerlegt WAV/MP3 per KI in 6 Spuren, Kick/Snare/HiHat-Pattern und MIDI je Spur – fertig für FL Studio. Läuft offline.",
+      "category": "Tool",
+      "changelog": "v1.0.1 (2026-12-18)\n- Installer findet Python auch ohne \"py\"-Befehl (Benutzer-/Programmordner) und bietet\n  automatische Installation von Python 3.10 per winget an (nach J).",
+      "daw": [
+        "fl",
+        "windows"
+      ],
+      "requires": [
+        {
+          "type": "python",
+          "version": "3.10"
+        }
+      ],
+      "icon": "icons/stemsplitter.png",
+      "cache_dirs": [
+        ".venv",
+        "models"
+      ],
+      "tags": [
+        "stems",
+        "demucs",
+        "midi",
+        "drums",
+        "vocals",
+        "acapella",
+        "instrumental"
+      ],
+      "platz_gb": 6
+    },
+    {
+      "id": "bpm-rechner",
+      "name": "BPM-Delay-Rechner",
+      "version": "1.0.0",
+      "type": "html",
+      "package": {
+        "url": "https://github.com/refragment2-lab/ref-hub/releases/download/bpm-rechner-v1.0.0/BPM-Delay-Rechner-v1.0.0.zip",
+        "file": "BPM-Delay-Rechner-v1.0.0.zip",
+        "sha256": "9f6a403670f08036e2225c7afd5008f18b3811602a8f9b60549976dc6f9220ba",
+        "size": 4644
+      },
+      "released": "2026-12-18",
+      "start": "BPM-Delay-Rechner-v1.html",
+      "summary": "BPM → ms für alle Notenwerte (normal, punktiert, Triole), Reverb Pre-Delay/Decay und Startwerte je Instrument. Offline.",
+      "category": "Tool",
+      "daw": [
+        "fl",
+        "ableton",
+        "windows"
+      ],
+      "icon": "icons/bpm-rechner.png",
+      "tags": [
+        "delay",
+        "reverb",
+        "tempo",
+        "ms"
+      ]
+    },
+    {
+      "id": "kickbasslink",
+      "name": "KickBassLink",
+      "version": "2.0.0",
+      "type": "vst3",
+      "category": "VST",
+      "daw": [
+        "fl",
+        "ableton"
+      ],
+      "summary": "Zwei verlinkte EQ-Plugins für Kick und Bass im Stil von Pro-Q – Konflikte sehen und gezielt wegschneiden.",
+      "icon": "icons/kickbasslink.png",
+      "tags": [
+        "eq",
+        "kick",
+        "bass",
+        "sidechain",
+        "mixing"
+      ]
+    },
+    {
+      "id": "ref-mixmastering",
+      "name": "RE:F Mix&Mastering",
+      "version": "1.0.0",
+      "type": "vst3",
+      "category": "VST",
+      "daw": [
+        "fl",
+        "ableton"
+      ],
+      "summary": "Kanal-Plugins je Instrumenttyp plus Master-Plugin mit fertiger Chain.",
+      "icon": "icons/ref-mixmastering.png",
+      "tags": [
+        "mixing",
+        "mastering",
+        "chain"
+      ]
+    },
+    {
+      "id": "spectrum-emitter",
+      "name": "Spectrum Emitter",
+      "version": "0.9.0",
+      "type": "vst3",
+      "category": "VST",
+      "daw": [
+        "fl",
+        "windows"
+      ],
+      "summary": "Sendet das Frequenzspektrum aus FL Studio, Traktor und anderen Programmen per OSC an MadMapper und HeavyM.",
+      "icon": "icons/spectrum-emitter.png",
+      "tags": [
+        "osc",
+        "vj",
+        "madmapper",
+        "heavym",
+        "traktor",
+        "visuals"
+      ]
+    }
+  ]
+}

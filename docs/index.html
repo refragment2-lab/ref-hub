@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RE:F Hub – kostenlose Tools für FL Studio &amp; Ableton</title>
+<meta name="description" content="RE:F Hub: eine App, die alle RE:F-Tools für FL Studio, Ableton Live und Windows installiert, aktualisiert und repariert. Kostenlos, mit freiwilliger Spende.">
+<meta property="og:title" content="RE:F Hub – kostenlose Music-Production-Tools">
+<meta property="og:description" content="StemSplitter, BPM-Rechner, VST-Plugins und mehr – alles in einer App. Kostenlos.">
+<meta property="og:image" content="assets/icon.png">
+<link rel="icon" href="assets/icon.png">
+<style>
+:root{--bg:#1b1528;--pan:#2a2140;--card:#3a2e55;--line:#6a588f;--ink:#f3ecff;--mut:#a99bc4;--or:#fd9e4c;--or2:#ffb877}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+a{color:var(--or)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.logo{display:block;background:var(--or);-webkit-mask:url(assets/logo_titel.png) center/contain no-repeat;mask:url(assets/logo_titel.png) center/contain no-repeat}
+nav{display:flex;align-items:center;gap:18px;padding:16px 0}
+nav .logo{width:90px;height:58px}
+nav .sp{flex:1}
+nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--ink)}
+.lang{background:none;border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:4px 12px;cursor:pointer;font:inherit}
+</style>
+</head>
+<body>
+<div class="wrap"><nav><span class="logo" role="img" aria-label="RE:F"></span><span class="sp"></span>
+<a href="#tools" data-t="nTools">Tools</a><a href="#faq">FAQ</a><a href="https://github.com/refragment2-lab/ref-hub">GitHub</a>
+<button class="lang" id="lang">EN</button></nav></div>
+
+<style>
+.hero{background:radial-gradient(1200px 500px at 75% 40%,#3a2e55 0%,transparent 60%),linear-gradient(180deg,var(--bg),#221a35);padding:40px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px}
+.lead{font-size:18px;color:var(--mut);max-width:560px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 10px}
+.b{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--pan);cursor:pointer;font-size:16px}
+.b.p{background:var(--or);color:#1a0f00;border:0}.b.p:hover{background:var(--or2)}.b:hover{border-color:var(--or)}
+.small{font-size:13px;color:var(--mut)}
+.shot{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:0;overflow:hidden;box-shadow:0 30px 80px #0008}
+.shot .tb{display:flex;gap:6px;padding:10px 14px;background:#231b36;border-bottom:1px solid var(--line)}
+.shot .tb i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.shot .in{display:grid;grid-template-columns:120px minmax(0,1fr)}
+.shot .side{background:#231b36;padding:14px 10px;display:grid;gap:6px;align-content:start}
+.shot .side .logo{width:84px;height:54px;margin:0 auto 10px}
+.shot .side span{font-size:12px;padding:6px 8px;border-radius:6px;color:var(--mut)}
+.shot .side span.on{background:var(--card);color:var(--or);font-weight:700}
+.shot .grid{padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;align-items:center;font-size:12px}
+.mini img{width:38px;height:38px}
+@media(max-width:600px){.shot{display:none}}.mini b{display:block;font-size:13px}
+.mini em{grid-column:1/-1;font-style:normal;text-align:center;background:var(--or);color:#1a0f00;border-radius:6px;padding:3px;font-weight:700}
+.mini em.g{background:none;color:#5fd38d;border:1px solid #5fd38d}
+</style>
+<header class="hero"><div class="wrap">
+  <div>
+    <h1 data-t="h1">Alle RE:F-Tools in einer App.</h1>
+    <p class="lead" data-t="lead">RE:F Hub installiert, aktualisiert und repariert Plugins und Programme für FL Studio, Windows und bald Ableton Live – kostenlos, mit eigenen Pfaden für dein Setup.</p>
+    <div class="btns">
+      <button class="b p" id="dl" data-t="dl">⬇ RE:F Hub herunterladen</button>
+      <a class="b" href="#tools" data-t="see">Tools ansehen</a>
+    </div>
+    <p class="small" data-t="req">Windows 10/11 · 64 Bit · kostenlos · freiwillige Spende, auch 0 €</p>
+  </div>
+  <div class="shot" aria-hidden="true"><div class="tb"><i></i><i></i><i></i></div><div class="in">
+    <div class="side"><span class="logo"></span><span class="on">▦ Bibliothek</span><span>✚ Fehlersuche</span><span>⚙ Einstellungen</span><span>ⓘ Über</span></div>
+    <div class="grid" id="mini"></div></div></div>
+</div></header>
+
+<style>
+section{padding:60px 0}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 10px}
+.sub{color:var(--mut);margin:0 0 28px;max-width:680px}
+.feat{background:var(--pan);border-block:1px solid var(--line)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.f{padding:18px;border-left:3px solid var(--or);background:var(--bg);border-radius:0 12px 12px 0}
+.f b{display:block;font-size:17px;margin-bottom:4px}.f p{margin:0;color:var(--mut);font-size:15px}
+</style>
+<section class="feat"><div class="wrap">
+  <h2 data-t="fh">Wie Native Access – nur für RE:F.</h2>
+  <p class="sub" data-t="fs">Einmal installieren, alles Weitere erledigt der Hub.</p>
+  <div class="fg" id="feats"></div>
+</div></section>
+
+<style>
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-content:start}
+.t img{width:64px;height:64px}
+.t h3{margin:0;font-size:18px}.t .v{color:var(--mut);font-size:13px}
+.t p{grid-column:1/-1;margin:0;color:var(--mut);font-size:15px}
+.t .tags{grid-column:1/-1;font-size:12px;color:var(--line)}
+.st{font-size:12px;font-weight:700;color:#5fd38d}.st.soon{color:var(--mut)}
+</style>
+<section id="tools"><div class="wrap">
+  <h2 data-t="th">Tools im Hub</h2>
+  <p class="sub" data-t="ts">Die Liste kommt live aus dem Katalog – neue Tools erscheinen automatisch, auch im Hub selbst.</p>
+  <div class="tg" id="tg"></div>
+</div></section>
+
+<style>
+.faq{background:var(--pan);border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;min-height:30px}
+details p{color:var(--mut);margin:8px 0 0}
+footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
+</style>
+<section class="faq" id="faq"><div class="wrap">
+  <h2>FAQ</h2>
+  <div id="faqs"></div>
+</div></section>
+<footer><span class="logo" style="width:70px;height:46px;margin:0 auto 8px"></span>RE:F · <a href="https://github.com/refragment2-lab/ref-hub">GitHub</a> · <a id="kofiL" href="#">Ko-fi</a></footer>
+
+<style>
+dialog{background:var(--pan);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:26px;max-width:440px;width:calc(100% - 32px)}
+dialog::backdrop{background:#000a}
+dialog h3{margin:0 0 6px;font-size:22px}
+.am{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.am button{flex:1 1 60px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.am button.on{background:var(--or);color:#1a0f00;border:0;font-weight:700}
+.amt{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.amt input{width:110px;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+dialog .b{width:100%;justify-content:center;margin-top:8px}
+</style>
+<dialog id="dlg">
+  <h3 data-t="dh">Kostenlos – Spende freiwillig</h3>
+  <p class="small" data-t="dp">Alle RE:F-Tools sind gratis. Wenn sie dir helfen, freue ich mich über eine Spende. 0 € ist völlig okay.</p>
+  <div class="am" id="am"></div>
+  <label class="amt"><span data-t="own">Eigener Betrag</span> <input id="amount" type="number" min="0" step="1" value="0" inputmode="numeric"> €</label>
+  <button class="b p" id="go"></button>
+  <button class="b" id="cancel" data-t="cancel">Abbrechen</button>
+  <p class="small" data-t="smart">Hinweis: Windows zeigt beim ersten Start evtl. „Der Computer wurde durch Windows geschützt“ – auf „Weitere Informationen“ › „Trotzdem ausführen“ klicken. Der Hub ist (noch) nicht kostenpflichtig signiert.</p>
+</dialog>
+
+<script>
+{
+const REPO="refragment2-lab/ref-hub";
+const CAT=`https://raw.githubusercontent.com/${REPO}/main/catalog/catalog.json`;
+let HUBV="1.0.0";
+const DL=()=>`https://github.com/${REPO}/releases/download/hub-v${HUBV}/RE-F_Hub_Windows.zip`;
+let KOFI="https://ko-fi.com/";
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TX={de:{nTools:"Tools",h1:"Alle RE:F-Tools in einer App.",lead:"RE:F Hub installiert, aktualisiert und repariert Plugins und Programme für FL Studio, Windows und bald Ableton Live – kostenlos, mit eigenen Pfaden für dein Setup.",dl:"⬇ RE:F Hub herunterladen",see:"Tools ansehen",req:"Windows 10/11 · 64 Bit · kostenlos · freiwillige Spende, auch 0 €",fh:"Wie Native Access – nur für RE:F.",fs:"Einmal installieren, alles Weitere erledigt der Hub.",th:"Tools im Hub",ts:"Die Liste kommt live aus dem Katalog – neue Tools erscheinen automatisch, auch im Hub selbst.",dh:"Kostenlos – Spende freiwillig",dp:"Alle RE:F-Tools sind gratis. Wenn sie dir helfen, freue ich mich über eine Spende. 0 € ist völlig okay.",own:"Eigener Betrag",cancel:"Abbrechen",smart:"Hinweis: Windows zeigt beim ersten Start evtl. „Der Computer wurde durch Windows geschützt“ – auf „Weitere Informationen“ › „Trotzdem ausführen“ klicken. Der Hub ist (noch) nicht kostenpflichtig signiert.",go0:"Mit 0 € herunterladen",goN:n=>`${n} € über Ko-fi spenden & herunterladen`,inst:"Im Hub",soon:"Bald verfügbar",
+ feats:[["Ein Klick","Installieren, Aktualisieren, Starten – jedes Tool direkt aus der Bibliothek."],["Fehlersuche","Prüft Pfade, Speicher, FL Studio, Ableton, Python und jede installierte Datei. Repariert Fehlendes."],["Dein Setup","Eigene Ordner für Tools, VST3, Downloads, FL-Studio- und Ableton-Daten. Export/Import der Einstellungen."],["Sicher","Neue Versionen in eigene Ordner, nichts wird überschrieben. Deinstallieren lässt deine Änderungen und Ergebnisse liegen."],["Offline","Einmal geladen, laufen die Tools ohne Internet. Der Katalog wird zwischengespeichert."],["FL Studio & Ableton","Heute FL Studio und Windows, Ableton Live ist in Arbeit."]],
+ faq:[["Ist das wirklich kostenlos?","Ja. Beim Download kannst du freiwillig spenden – oder 0 € eingeben."],["Warum warnt Windows?","Neue, nicht teuer signierte Programme zeigen eine SmartScreen-Warnung. „Weitere Informationen“ › „Trotzdem ausführen“. Der Quellcode liegt offen auf GitHub."],["Wo landen die Dateien?","Standard: %LOCALAPPDATA%\\RE-F\\Tools, VST3 in C:\\Program Files\\Common Files\\VST3. Beides frei einstellbar."],["Ableton Live?","Die VST3-Plugins laufen auch in Ableton. Eigene Ableton-Tools folgen."]]},
+en:{nTools:"Tools",h1:"All RE:F tools in one app.",lead:"RE:F Hub installs, updates and repairs plugins and programs for FL Studio, Windows and soon Ableton Live – free, with custom paths for your setup.",dl:"⬇ Download RE:F Hub",see:"See tools",req:"Windows 10/11 · 64-bit · free · optional donation, 0 is fine",fh:"Like Native Access – just for RE:F.",fs:"Install once, the Hub does the rest.",th:"Tools in the Hub",ts:"Loaded live from the catalog – new tools show up automatically, in the Hub too.",dh:"Free – donation optional",dp:"All RE:F tools are free. If they help you, a donation is appreciated. 0 € is totally fine.",own:"Custom amount",cancel:"Cancel",smart:"Note: Windows may show “Windows protected your PC” on first start – click “More info” › “Run anyway”. The Hub is not (yet) code-signed.",go0:"Download for 0 €",goN:n=>`Donate ${n} € via Ko-fi & download`,inst:"In the Hub",soon:"Coming soon",
+ feats:[["One click","Install, update, launch – every tool right from the library."],["Troubleshooting","Checks paths, disk space, FL Studio, Ableton, Python and every installed file. Repairs what is missing."],["Your setup","Custom folders for tools, VST3, downloads, FL Studio and Ableton data. Export/import settings."],["Safe","New versions go to their own folder, nothing is overwritten. Uninstall keeps your changes and results."],["Offline","Once downloaded, tools run without internet. The catalog is cached."],["FL Studio & Ableton","FL Studio and Windows today, Ableton Live in progress."]],
+ faq:[["Is it really free?","Yes. You can donate when downloading – or enter 0."],["Why does Windows warn me?","New programs without an expensive signature trigger SmartScreen. “More info” › “Run anyway”. Source code is public on GitHub."],["Where do files go?","Default: %LOCALAPPDATA%\\RE-F\\Tools, VST3 to C:\\Program Files\\Common Files\\VST3. Both configurable."],["Ableton Live?","The VST3 plugins work in Ableton too. Dedicated Ableton tools will follow."]]}};
+let L=(navigator.language||"de").startsWith("de")?"de":"en";
+const FALLBACK=[{id:"stemsplitter",name:"StemSplitter",version:"1.0.1",summary:"WAV/MP3 → 6 Spuren, Drum-Pattern und MIDI für FL Studio.",daw:["fl","windows"],package:{url:1}},{id:"bpm-rechner",name:"BPM-Delay-Rechner",version:"1.0.0",summary:"BPM → ms für Delay und Reverb.",daw:["fl","ableton","windows"],package:{url:1}}];
+let tools=FALLBACK, amt=0;
+const DAW={fl:"FL Studio",ableton:"Ableton",windows:"Windows"};
+
+function render(){
+  const t=TX[L];
+  document.documentElement.lang=L; $("lang").textContent=L==="de"?"EN":"DE";
+  document.querySelectorAll("[data-t]").forEach(e=>{const v=t[e.dataset.t];if(typeof v==="string")e.textContent=v});
+  $("feats").innerHTML=t.feats.map(([a,b])=>`<div class="f"><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join("");
+  $("faqs").innerHTML=t.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+  $("tg").innerHTML=tools.map(x=>{const ok=x.package&&x.package.url;return `<div class="t"><img src="assets/${esc(x.id)}.png" alt="" onerror="this.src='assets/icon.png'"><div><h3>${esc(x.name)}</h3><div class="v">v${esc(x.version)} · <span class="st ${ok?"":"soon"}">${ok?t.inst:t.soon}</span></div></div><p>${esc(x.summary)}</p><div class="tags">${(x.daw||[]).map(d=>esc(DAW[d]||d)).join(" · ")}</div></div>`}).join("");
+  $("mini").innerHTML=tools.slice(0,4).map((x,i)=>`<div class="mini"><img src="assets/${esc(x.id)}.png" alt="" onerror="this.src='assets/icon.png'"><div><b>${esc(x.name)}</b>v${esc(x.version)}</div><em class="${i%2?"g":""}">${i%2?"✔":"⬇"}</em></div>`).join("");
+  $("am").innerHTML=[0,3,5,10,20].map(v=>`<button type="button" data-v="${v}" class="${v===amt?"on":""}">${v} €</button>`).join("");
+  $("go").textContent=amt>0?t.goN(amt):t.go0;
+}
+function setAmt(v){amt=Math.max(0,Math.round(+v||0));$("amount").value=amt;render()}
+$("lang").addEventListener("click",()=>{L=L==="de"?"en":"de";render()});
+$("dl").addEventListener("click",()=>{setAmt(0);$("dlg").showModal()});
+$("am").addEventListener("click",e=>{const v=e.target.dataset.v;if(v!==undefined)setAmt(v)});
+$("amount").addEventListener("input",e=>setAmt(e.target.value));
+$("cancel").addEventListener("click",()=>$("dlg").close());
+$("go").addEventListener("click",()=>{if(amt>0)window.open(KOFI,"_blank","noopener");location.href=DL();$("dlg").close()});
+$("kofiL").addEventListener("click",e=>{e.preventDefault();window.open(KOFI,"_blank","noopener")});
+render();
+fetch(CAT,{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(c=>{
+  if(Array.isArray(c.tools))tools=c.tools;
+  if(c.donate&&c.donate.kofi)KOFI=c.donate.kofi;
+  if(c.hub&&/^[0-9.]+$/.test(c.hub.version||""))HUBV=c.hub.version;
+  render();
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>

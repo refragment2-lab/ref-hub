@@ -1,0 +1,12 @@
+RE:F Hub - eigene Logos, Farben und Sound
+=========================================
+Alle Dateien in diesem Ordner duerfen ersetzt werden (gleicher Dateiname). Hub danach neu starten.
+
+  logo_titel.png    Logo oben links in der Seitenleiste (PNG mit Transparenz, ca. 350 x 230)
+  startlogo.png     Logo im Startbild (PNG mit Transparenz)
+  icon.png / .ico   Programmsymbol (das .ico gilt fuer die EXE erst nach neuem Build)
+  startsound.flac   Startsound (auch .wav / .mp3 moeglich, gleicher Name "startsound")
+  theme.json        Farben. logo_tint faerbt schwarze Logos ein; null = Originalfarben
+
+Eigene Dateien koennen alternativ nach  %APPDATA%\RE-F Hub\assets  gelegt werden -
+die haben Vorrang und bleiben bei Updates erhalten.

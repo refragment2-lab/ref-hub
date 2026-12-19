@@ -1,0 +1,27 @@
+RE:F Hub v1.0.0
+===============
+Die Zentrale fuer alle RE:F-Tools (wie Native Access): installieren, aktualisieren, starten,
+pruefen, reparieren, deinstallieren. Kostenlos, Spende freiwillig (0 EUR moeglich).
+
+BEDIENUNG
+- Bibliothek: Suche (Strg+F), Filter FL Studio / Ableton / Windows / VST, F5 = Katalog neu laden.
+  Karte: Installieren / Aktualisieren / Starten, "..." = Ordner oeffnen, Pruefen & Reparieren, Deinstallieren.
+- Fehlersuche: prueft Pfade, Speicherplatz, FL Studio, Ableton, Python 3.10 und jede installierte Datei.
+  Knopf "Uebernehmen" traegt gefundene Programme ein, "Reparieren" holt fehlende Dateien zurueck.
+- Einstellungen: eigene Ordner fuer Tools, VST3, Downloads, FL-Studio-/Ableton-Daten. Export/Import.
+- Ueber: Version, geladene Patches, Links.
+
+SICHERHEIT
+- Jede Tool-Version kommt in einen eigenen Ordner (<tool>-v<version>), alte Versionen bleiben.
+- Gleichnamige VST3-Plugins mit anderem Inhalt werden nie ueberschrieben (Rueckfrage, dann eigener Name).
+- Deinstallieren entfernt nur Dateien, die der Hub installiert hat und die unveraendert sind.
+  Eigene Aenderungen und Ergebnisse (z. B. StemSplitter-Ausgabe) bleiben liegen.
+- Jeder Download wird per SHA256-Pruefsumme kontrolliert.
+
+LOGOS / FARBEN / SOUND AENDERN
+Ordner "assets" neben der EXE, oder Einstellungen > "Logos / Farben / Sound aendern" (hat Vorrang,
+bleibt bei Updates erhalten). Siehe assets\LIESMICH_Logos.txt.
+
+DATEIEN
+Einstellungen, Liste der Installationen, Logs:  %APPDATA%\RE-F Hub
+Tools (Standard):                               %LOCALAPPDATA%\RE-F\Tools

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RE:F Wegweiser</title>
+<meta name="claude:search" content="Schritt-für-Schritt-Wegweiser, der durch das Veröffentlichen des RE:F Hub führt: Konten anlegen (Google, GitHub, Ko-fi, LinkedIn), Hub bauen, auf GitHub hochladen, Download-Seite einschalten und auf LinkedIn teilen. Abhakbare Schritte mit Fortschrittsbalken, Kopier-Knöpfen und Links, dunkles Lila mit Orange. Checkliste, Assistent, Setup-Guide.">
+<style>
+:root{--bg:#1b1528;--pan:#2a2140;--card:#3a2e55;--line:#6a588f;--ink:#f3ecff;--mut:#b4a7cc;--or:#fd9e4c;--or2:#ffb877;--ok:#5fd38d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:var(--or)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(90deg,#2d2147,var(--bg));border-bottom:1px solid var(--line);padding:14px 20px}
+.hw{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.logo{width:74px;height:48px;background:var(--or);-webkit-mask:url(data:image/png;base64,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) center/contain no-repeat;mask:url(data:image/png;base64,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) center/contain no-repeat;flex:none}
+header h1{margin:0;font-size:22px;line-height:1.1}
+header p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.prog{flex:1 1 260px;display:grid;gap:4px}
+.bar{height:12px;background:var(--pan);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or);width:0;transition:width .3s}
+.prog span{font-size:13px;color:var(--mut)}
+</style>
+<header><div class="hw">
+  <span class="logo" role="img" aria-label="RE:F"></span>
+  <div><h1>Wegweiser: RE:F Hub veröffentlichen</h1><p>Ein Schritt nach dem anderen. Dein Fortschritt wird gespeichert.</p></div>
+  <div class="prog"><div class="bar"><i id="bar"></i></div><span id="ptxt"></span></div>
+</div></header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:20px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}nav.steps{order:2}}
+nav.steps{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:10px;position:sticky;top:12px}
+@media(max-width:820px){nav.steps{position:static}}
+.ph{font-size:12px;color:var(--or);font-weight:700;margin:10px 8px 4px;letter-spacing:.3px}
+.si{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:8px 10px;border-radius:8px;min-height:40px;font-size:15px}
+.si:hover{background:var(--card)}
+.si.cur{background:var(--card);font-weight:700}
+.si b{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--mut)}
+.si.done b{background:var(--ok);border-color:var(--ok);color:#0d2a18}
+.si.cur b{border-color:var(--or);color:var(--or)}
+.reset{margin:10px 8px 4px;background:none;border:0;color:var(--mut);font-size:13px;text-decoration:underline;padding:6px 0}
+</style>
+<main>
+<nav class="steps" id="nav" aria-label="Schritte"></nav>
+
+<style>
+.step{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:24px}
+.kick{color:var(--or);font-weight:700;font-size:14px}
+.step h2{margin:2px 0 6px;font-size:clamp(26px,3.4vw,36px);line-height:1.1}
+.meta{color:var(--mut);font-size:14px;margin-bottom:14px}
+.why{background:var(--bg);border-left:3px solid var(--or);border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 16px;color:var(--mut)}
+ol.do{padding-left:0;list-style:none;counter-reset:n;margin:0 0 16px;display:grid;gap:8px}
+ol.do li{counter-increment:n;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;background:var(--card);border-radius:10px;padding:10px 12px}
+ol.do li::before{content:counter(n);width:28px;height:28px;border-radius:50%;background:var(--or);color:#1a0f00;font-weight:700;display:grid;place-items:center;font-size:14px}
+code{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:14px;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.lk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--or);color:#1a0f00;font-weight:700;text-decoration:none}
+.lk:hover{background:var(--or2)}
+.cp{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 12px}
+.cp .t{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;font-size:14px;color:var(--mut)}
+.cp pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Consolas,monospace;color:var(--ink)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn:hover{border-color:var(--or)}
+.btn.s{min-height:34px;padding:0 12px;font-size:14px}
+.btn.p{background:var(--or);color:#1a0f00;border:0;font-weight:700}
+.btn.p:hover{background:var(--or2)}
+.in{display:grid;gap:6px;margin:0 0 16px}
+.in input{font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tip{color:var(--mut);font-size:14px;margin:0 0 16px}
+.tip b{color:var(--ink)}
+.warn{background:#3a2420;border:1px solid #a8553b;border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:15px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.foot .sp{flex:1}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.chk input{width:20px;height:20px;accent-color:var(--ok)}
+.help{font-size:13px;color:var(--mut);margin-top:12px}
+.end{text-align:center;padding:30px 10px}
+.end .big{font-size:56px;line-height:1}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--or);color:#1a0f00;padding:8px 16px;border-radius:20px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+<section class="step" id="step" aria-live="polite"></section>
+</main>
+<div id="toast">kopiert</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const HUB="C:\\Users\\fat3m\\Desktop\\ClaudeAI-Expiriments\\REF-Hub-v1";
+
+// Schritte. {gh} = GitHub-Name, {kofi} = Ko-fi-Link (werden eingesetzt)
+const STEPS=[
+ {ph:"1 · Konten anlegen",t:"Neues Google-Konto",min:10,
+  why:"Eine eigene E-Mail nur für RE:F. Damit meldest du dich danach überall an – getrennt von privat.",
+  do:["Link unten öffnen und auf <b>Konto erstellen</b> klicken.","<b>Für meine Arbeit oder mein Unternehmen</b> wählen, wenn gefragt.","Name z. B. <b>RE:F</b> oder dein Künstlername, Adresse z. B. <code>ref.music.tools@gmail.com</code>.","Telefonnummer bestätigen und ein <b>neues</b> Passwort wählen (nirgends sonst benutzt).","Danach: Konto › Sicherheit › <b>Bestätigung in zwei Schritten</b> einschalten."],
+  links:[["Google-Konto erstellen","https://accounts.google.com/signup"]],
+  input:{k:"mail",l:"Deine neue E-Mail (nur zur Erinnerung, bleibt in diesem Browser)",p:"name@gmail.com"},
+  tip:"<b>Passwort nie in einen Chat schreiben</b> – auch nicht bei Claude."},
+ {ph:"1 · Konten anlegen",t:"GitHub-Konto",min:10,
+  why:"GitHub ist der kostenlose Speicherort für den Hub, die Tools und die Download-Seite.",
+  do:["Du hast schon das Konto <b>refragment2-lab</b>. Empfehlung: <b>das weiter benutzen</b> – alle Links im Projekt passen schon.","Anmelden › oben rechts Profilbild › <b>Settings › Emails</b> › neue Google-Adresse hinzufügen und bestätigen.","Dort die neue Adresse als <b>Primary</b> wählen.","Settings › <b>Password and authentication</b> › Zwei-Faktor einschalten.","Falls du lieber ein ganz neues Konto willst: Namen unten eintragen und Claude Bescheid sagen."],
+  links:[["GitHub anmelden","https://github.com/login"],["Neues Konto (nur falls gewollt)","https://github.com/signup"]],
+  input:{k:"gh",l:"GitHub-Name",p:"refragment2-lab"}},
+ {ph:"1 · Konten anlegen",t:"Ko-fi-Konto (Spenden)",min:10,
+  why:"Darüber kommen freiwillige Spenden an. Auf Spenden nimmt Ko-fi keine eigene Gebühr.",
+  do:["Link öffnen › <b>Sign up</b> › mit dem neuen Google-Konto anmelden.","Seitenname wählen, z. B. <code>refrag</code> → deine Seite heißt dann <code>ko-fi.com/refrag</code>.","Profilbild: dein RE:F-Icon (liegt in <code>REF-Hub-v1\\assets\\icon.png</code>).","<b>Settings › Payments</b>: PayPal oder Stripe verbinden, sonst kommt kein Geld an.","Deinen Ko-fi-Link unten eintragen – er wird später automatisch eingesetzt."],
+  links:[["Ko-fi öffnen","https://ko-fi.com/"]],
+  input:{k:"kofi",l:"Dein Ko-fi-Link",p:"https://ko-fi.com/refrag"}},
+ {ph:"1 · Konten anlegen",t:"LinkedIn-Konto",min:15,
+  why:"Hier teilst du am Ende den Link zur Download-Seite.",
+  do:["Link öffnen › mit der neuen E-Mail registrieren (oder „Mit Google fortfahren“).","Profilbild, Name, Überschrift z. B. <i>Music Producer · Sound Designer · VJ · Entwickler von RE:F-Tools</i>.","Standort und Branche ausfüllen – mehr brauchst du jetzt nicht."],
+  links:[["LinkedIn registrieren","https://www.linkedin.com/signup"]]},
+
+ {ph:"2 · Hub bauen",t:"Hub-Programm bauen",min:15,
+  why:"Macht aus dem Quellcode die fertige RE-F Hub.exe und das ZIP zum Hochladen.",
+  do:["Explorer öffnen: <code>"+esc(HUB)+"</code>","<b>build.bat</b> doppelklicken. Internet muss an sein.","Warten, bis <b>FERTIG</b> steht (beim ersten Mal 5–10 Minuten).","Bei Fehler: Screenshot vom Fenster und die Datei <code>build_log.txt</code> an Claude schicken."],
+  copy:[["Ordner-Pfad (in die Explorer-Adresszeile einfügen)",HUB]]},
+ {ph:"2 · Hub bauen",t:"Hub kurz testen",min:5,
+  why:"Bevor es online geht, einmal schauen, ob alles startet.",
+  do:["Öffnen: <code>dist\\RE-F Hub\\RE-F Hub.exe</code>","Falls Windows warnt: <b>Weitere Informationen › Trotzdem ausführen</b>.","Die Bibliothek ist noch leer (es ist ja noch nichts online). Darum: <b>Einstellungen</b> › Feld <b>Katalog</b> den Pfad unten einfügen › Speichern.","Jetzt erscheinen StemSplitter und BPM-Rechner. Ansehen reicht – Installieren klappt erst, wenn alles online ist.","Danach im Feld Katalog wieder auf Standard stellen (Knopf <b>Standardwerte</b> › Speichern)."],
+  copy:[["Katalog-Pfad zum Testen",HUB+"\\catalog\\catalog.json"]]},
+
+ {ph:"3 · Auf GitHub stellen",t:"GitHub Desktop installieren",min:5,
+  why:"Ein Programm, mit dem du Dateien zu GitHub schiebst – ohne Befehle tippen.",
+  do:["Link öffnen › herunterladen › installieren.","Beim Start mit deinem GitHub-Konto anmelden.","Name und E-Mail bestätigen (die neue Google-Adresse)."],
+  links:[["GitHub Desktop","https://desktop.github.com/"]]},
+ {ph:"3 · Auf GitHub stellen",t:"Projekt „ref-hub“ anlegen",min:3,
+  why:"Das ist der Ort, an dem Hub, Katalog und Download-Seite liegen.",
+  do:["Link öffnen (oben rechts bei GitHub: <b>+ › New repository</b>).","Repository name: <code>ref-hub</code>","<b>Public</b> wählen.","„Add a README file“ <b>nicht</b> anhaken.","<b>Create repository</b> klicken."],
+  links:[["Neues Repository","https://github.com/new"]],copy:[["Name",'ref-hub']]},
+ {ph:"3 · Auf GitHub stellen",t:"Projekt auf den PC holen",min:3,
+  why:"GitHub Desktop legt einen Ordner an, der mit GitHub verbunden ist.",
+  do:["GitHub Desktop: <b>File › Clone repository</b>.","Reiter <b>GitHub.com</b> › <code>{gh}/ref-hub</code> auswählen.","Local path so lassen (meist <code>Dokumente\\GitHub\\ref-hub</code>) › <b>Clone</b>."]},
+ {ph:"3 · Auf GitHub stellen",t:"Ko-fi-Link eintragen",min:3,
+  why:"Damit Hub und Download-Seite auf deine Ko-fi-Seite zeigen.",
+  do:["Datei <code>REF-Hub-v1\\catalog\\catalog.json</code> mit <b>Editor</b> öffnen (Rechtsklick › Öffnen mit › Editor).","Strg+H (Ersetzen): oben das Alte, unten das Neue einfügen – beides unten zum Kopieren.","<b>Alle ersetzen</b> › Speichern (Strg+S)."],
+  copy:[["Suchen nach","https://ko-fi.com/DEIN-KOFI-NAME"],["Ersetzen durch","{kofi}"]],
+  needs:"kofi"},
+ {ph:"3 · Auf GitHub stellen",t:"Dateien hochladen",min:5,
+  why:"Jetzt kommt das ganze Projekt zu GitHub.",
+  do:["Ordner <code>REF-Hub-v1</code> öffnen › alles markieren (Strg+A) › kopieren (Strg+C).","In GitHub Desktop: <b>Repository › Show in Explorer</b> › dort einfügen (Strg+V).","Zurück in GitHub Desktop: links stehen jetzt viele Dateien.","Unten bei <b>Summary</b> den Text unten einfügen › <b>Commit to main</b>.","Oben <b>Push origin</b> (bzw. Publish branch) klicken."],
+  copy:[["Summary",'RE:F Hub v1.0.0']],
+  tip:"Ordner wie <b>dist</b> oder <b>.venv-build</b> werden automatisch nicht hochgeladen – das ist richtig so."},
+ {ph:"3 · Auf GitHub stellen",t:"Download-Seite einschalten",min:3,
+  why:"GitHub Pages macht aus dem Ordner docs eine echte Webseite – kostenlos.",
+  do:["Link öffnen (Repository › <b>Settings › Pages</b>).","Source: <b>Deploy from a branch</b>.","Branch: <b>main</b>, Ordner: <b>/docs</b> › <b>Save</b>.","1–3 Minuten warten, dann den Seiten-Link öffnen."],
+  links:[["Pages-Einstellungen","https://github.com/{gh}/ref-hub/settings/pages"],["Deine Seite","https://{gh}.github.io/ref-hub/"]]},
+ {ph:"3 · Auf GitHub stellen",t:"Hub zum Download bereitstellen",min:5,
+  why:"Die Datei, die Besucher herunterladen.",
+  do:["Link öffnen (Releases › <b>Draft a new release</b>).","<b>Choose a tag</b> › Tag unten eintippen › <b>Create new tag</b>.","Titel: <code>RE:F Hub v1.0.0</code>","Datei <code>REF-Hub-v1\\dist\\RE-F_Hub_Windows.zip</code> ins Feld ziehen (Name genau so lassen!).","Haken <b>Set as the latest release</b> lassen › <b>Publish release</b>."],
+  links:[["Neues Release","https://github.com/{gh}/ref-hub/releases/new"]],copy:[["Tag","hub-v1.0.0"],["Titel","RE:F Hub v1.0.0"]]},
+ {ph:"3 · Auf GitHub stellen",t:"Tools hochladen",min:8,
+  why:"Die Pakete, die der Hub installiert. Sie liegen fertig in REF-Hub-v1\\dist\\releases.",
+  do:["Neues Release › Tag <code>stemsplitter-v1.0.1</code> › Datei <code>StemSplitter-v1.0.1.zip</code> hineinziehen.","Haken <b>Set as the latest release</b> <b>ENTFERNEN</b> › Publish.","Nochmal neues Release › Tag <code>bpm-rechner-v1.0.0</code> › Datei <code>BPM-Delay-Rechner-v1.0.0.zip</code>.","Wieder den Latest-Haken entfernen › Publish."],
+  links:[["Neues Release","https://github.com/{gh}/ref-hub/releases/new"]],copy:[["Tag 1","stemsplitter-v1.0.1"],["Tag 2","bpm-rechner-v1.0.0"]],
+  tip:"Warum ohne Haken? Sonst zeigt GitHub ein Tool statt des Hubs als „neueste Version“."},
+ {ph:"3 · Auf GitHub stellen",t:"Alles testen",min:10,
+  why:"Einmal wie ein fremder Besucher durchklicken.",
+  do:["Deine Seite öffnen › <b>RE:F Hub herunterladen</b> › 0 € › Download startet.","ZIP entpacken › <b>RE-F Hub.exe</b> starten.","Bibliothek zeigt die Tools › <b>BPM-Delay-Rechner installieren</b> › Starten.","Klappt etwas nicht: Fehlersuche im Hub › <b>Bericht kopieren</b> › an Claude schicken."],
+  links:[["Deine Seite","https://{gh}.github.io/ref-hub/"]]},
+
+ {ph:"4 · Teilen",t:"Link aufs LinkedIn-Profil",min:5,
+  why:"Ganz oben im Profil sichtbar – auch ohne Beitrag.",
+  do:["LinkedIn › dein Profil › <b>Abschnitt hinzufügen › Empfohlen</b> (Featured).","<b>Link hinzufügen</b> › Link unten einfügen.","Titel: <i>RE:F Hub – kostenlose Tools für Musikproduktion</i> › Speichern."],
+  links:[["LinkedIn-Profil","https://www.linkedin.com/in/me/"]],copy:[["Link","https://{gh}.github.io/ref-hub/"]]},
+ {ph:"4 · Teilen",t:"Beitrag veröffentlichen",min:5,
+  why:"Der erste Post – Text ist fertig, nur noch einfügen.",
+  do:["LinkedIn Startseite › <b>Beitrag beginnen</b>.","Text unten kopieren und einfügen, gern anpassen.","Optional ein Bild: Screenshot vom Hub.","<b>Posten</b>."],
+  links:[["LinkedIn öffnen","https://www.linkedin.com/feed/"]],
+  copy:[["Beitrag (Deutsch + Englisch)","Ich habe RE:F Hub veröffentlicht – eine kostenlose Windows-App, die meine Tools für Musikproduktion an einem Ort sammelt: StemSplitter (KI-Stems + MIDI für FL Studio), ein BPM-Delay-Rechner und bald meine VST-Plugins. Installieren, Updates, Fehlersuche – alles in einer App, mit eigenen Pfaden für jedes Setup. Ableton-Support ist in Arbeit.\n\nI just released RE:F Hub – a free Windows app bundling my music production tools: AI stem splitting + MIDI for FL Studio, a BPM/delay calculator and soon my VST plugins. Ableton next.\n\nDownload (kostenlos / free, Spende freiwillig): https://{gh}.github.io/ref-hub/\n\n#FLStudio #MusicProduction #AbletonLive #AudioPlugins #Psytrance"]]}
+];
+
+let S={done:{},cur:0,val:{gh:"refragment2-lab"}};
+const KEY="ref-wegweiser-v1";
+function load(d){
+  if(d&&d.done)S=d;
+  else{try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&x.done)S=x}catch(e){}}
+  S.val=Object.assign({gh:"refragment2-lab"},S.val||{});
+  if(!(S.cur>=0&&S.cur<=STEPS.length))S.cur=0;
+  render();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+window.claude?.hot?.snapshot(()=>S);
+const fill=s=>String(s).replaceAll("{gh}",S.val.gh||"refragment2-lab").replaceAll("{kofi}",S.val.kofi||"(Ko-fi-Link in Schritt 3 eintragen)");
+
+function render(){
+  const n=STEPS.length,d=STEPS.filter((_,i)=>S.done[i]).length;
+  $("bar").style.width=(d*100/n)+"%";
+  const mins=STEPS.reduce((a,s,i)=>a+(S.done[i]?0:s.min),0);
+  $("ptxt").textContent=`${d} von ${n} erledigt · noch ca. ${mins} Minuten`;
+  let last="",h="";
+  STEPS.forEach((s,i)=>{
+    if(s.ph!==last){h+=`<div class="ph">${esc(s.ph)}</div>`;last=s.ph}
+    h+=`<button class="si ${S.done[i]?"done":""} ${S.cur===i?"cur":""}" data-i="${i}"><b>${S.done[i]?"✓":i+1}</b><span>${esc(s.t)}</span></button>`;
+  });
+  h+=`<button class="si ${S.cur===n?"cur":""}" data-i="${n}"><b>★</b><span>Ziel</span></button><button class="reset" id="reset">Fortschritt zurücksetzen</button>`;
+  $("nav").innerHTML=h;
+  $("step").innerHTML=S.cur===n?finish(d,n):stepHtml(S.cur);
+  save();
+}
+function stepHtml(i){
+  const s=STEPS[i];
+  let h=`<div class="kick">${esc(s.ph)} · Schritt ${i+1} von ${STEPS.length}</div><h2>${esc(s.t)}</h2><div class="meta">ca. ${s.min} Minuten</div><p class="why">${esc(s.why)}</p>`;
+  if(s.needs&&!S.val[s.needs])h+=`<div class="warn">Trag zuerst deinen Ko-fi-Link in <a href="#" data-go="2">Schritt 3</a> ein – dann steht er unten fertig zum Kopieren.</div>`;
+  if(i===1&&S.val.gh&&S.val.gh!=="refragment2-lab")h+=`<div class="warn">Du nutzt ein anderes GitHub-Konto (<b>${esc(S.val.gh)}</b>). Sag Claude Bescheid – dann passe ich die Links im Projekt darauf an, bevor du hochlädst.</div>`;
+  h+=`<ol class="do">${s.do.map(x=>`<li><span>${fill(x)}</span></li>`).join("")}</ol>`;
+  if(s.links)h+=`<div class="links">${s.links.map(([l,u])=>`<a class="lk" href="${esc(fill(u))}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}</div>`;
+  if(s.input)h+=`<label class="in"><span>${esc(s.input.l)}</span><input id="inp" data-k="${s.input.k}" value="${esc(S.val[s.input.k]||"")}" placeholder="${esc(s.input.p)}" autocomplete="off"></label>`;
+  if(s.copy)h+=s.copy.map(([l,t],j)=>`<div class="cp"><div class="t"><span>${esc(l)}</span><button class="btn s" data-cp="${i}:${j}">Kopieren</button></div><pre>${esc(fill(t))}</pre></div>`).join("");
+  if(s.tip)h+=`<p class="tip">${s.tip}</p>`;
+  h+=`<div class="foot"><button class="btn" data-go="${i-1}" ${i===0?"disabled":""}>← Zurück</button><span class="sp"></span>
+  <label class="chk"><input type="checkbox" id="donebox" ${S.done[i]?"checked":""}> Erledigt</label>
+  <button class="btn p" data-next="${i}">${S.done[i]?"Weiter →":"Erledigt & weiter →"}</button></div>
+  <p class="help">Hängst du fest? Mach einen Screenshot und schick ihn Claude mit „Wegweiser Schritt ${i+1}“.</p>`;
+  return h;
+}
+function finish(d,n){
+  const all=d===n,gh=S.val.gh||"refragment2-lab";
+  return `<div class="end"><div class="big">${all?"🎉":"★"}</div><h2>${all?"Geschafft!":"Ziel"}</h2>
+  <p>${all?"Dein RE:F Hub ist online und auf LinkedIn geteilt.":`Noch ${n-d} Schritt(e) offen – links in der Liste ohne Haken.`}</p>
+  <div class="links" style="justify-content:center"><a class="lk" href="https://${esc(gh)}.github.io/ref-hub/" target="_blank" rel="noopener">Deine Download-Seite ↗</a></div>
+  <p class="tip">Nächstes Mal ein neues Tool? Sag Claude: „Neues Tool in den RE:F Hub“ – du bekommst dann eine fertige ZIP und den Tag zum Hochladen.</p></div>`;
+}
+function go(i){S.cur=Math.max(0,Math.min(STEPS.length,i));render();window.scrollTo({top:0,behavior:"smooth"})}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove("on"),1200)}
+function copy(t){
+  const ok=()=>toast("kopiert");
+  const fb=()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){toast("Bitte markieren und Strg+C")}a.remove()};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,fb);else fb();
+}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(+g.dataset.go);return}
+  const it=e.target.closest(".si");if(it){go(+it.dataset.i);return}
+  const nx=e.target.closest("[data-next]");if(nx){const i=+nx.dataset.next;S.done[i]=true;go(i+1);return}
+  const c=e.target.closest("[data-cp]");if(c){const[i,j]=c.dataset.cp.split(":").map(Number);copy(fill(STEPS[i].copy[j][1]));return}
+  if(e.target.id==="reset"){if(e.target.dataset.sure){S.done={};S.cur=0;render()}else{e.target.dataset.sure=1;e.target.textContent="Wirklich alles zurücksetzen? Nochmal klicken"}}
+});
+document.addEventListener("change",e=>{if(e.target.id==="donebox"){S.done[S.cur]=e.target.checked;render()}});
+document.addEventListener("input",e=>{if(e.target.id==="inp"){S.val[e.target.dataset.k]=e.target.value.trim();save()}});
+document.addEventListener("focusout",e=>{if(e.target.id==="inp")render()});
+window.claude?.hot?.ready?window.claude.hot.ready(load):load(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

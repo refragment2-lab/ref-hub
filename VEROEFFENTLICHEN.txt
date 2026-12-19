@@ -1,0 +1,101 @@
+RE:F Hub veroeffentlichen - Schritt fuer Schritt
+================================================
+Einmalig ca. 30-45 Minuten. Danach ist jedes neue Tool: make_release.py + hochladen.
+
+WARUM GITHUB (und nicht Google Drive)
+- Feste Download-Links, die sich nie aendern, keine Download-Limits, keine "Datei zu gross"-Warnung.
+- Der Hub liest den Katalog direkt von dort und meldet Updates automatisch.
+- GitHub Pages = kostenlose Download-Seite, deren Link du auf LinkedIn teilst.
+- Google Drive brauchst du dafuer nicht. Optional als Backup-Spiegel fuer die ZIPs.
+
+---------------------------------------------------------------
+TEIL A - Hub-EXE bauen (auf deinem PC)
+---------------------------------------------------------------
+1. build.bat doppelklicken (Internet an). Dauert beim ersten Mal 5-10 Min.
+2. Testen: dist\RE-F Hub\RE-F Hub.exe starten.
+   Solange der Katalog noch nicht online ist: Einstellungen > Katalog auf
+   ...\REF-Hub-v1\catalog\catalog.json stellen -> Bibliothek zeigt die Tools lokal.
+3. Optional schoener Installer (Startmenue + Desktop-Symbol): Inno Setup 6 installieren
+   (https://jrsoftware.org/isdl.php), dann build.bat nochmal -> dist\RE-F_Hub_Setup.exe
+
+---------------------------------------------------------------
+TEIL B - GitHub einrichten (Konto refragment2-lab)
+---------------------------------------------------------------
+1. github.com > oben rechts "+" > New repository
+   Name: ref-hub     Public     "Add a README" NICHT anhaken > Create repository
+2. GitHub Desktop installieren (https://desktop.github.com) und anmelden.
+   File > Clone repository > refragment2-lab/ref-hub > Ordner waehlen.
+3. Den INHALT von REF-Hub-v1 in den geklonten Ordner kopieren
+   (dist\, .venv-build\ werden durch .gitignore automatisch ignoriert).
+4. GitHub Desktop: Summary "RE:F Hub v1.0.0" > Commit to main > Push origin.
+5. Download-Seite einschalten: Repository > Settings > Pages >
+   Source "Deploy from a branch" > Branch "main", Ordner "/docs" > Save.
+   Nach 1-2 Minuten erreichbar: https://refragment2-lab.github.io/ref-hub/
+
+---------------------------------------------------------------
+TEIL C - Dateien hochladen (Releases)
+---------------------------------------------------------------
+Hub:
+1. Repository > Releases > "Draft a new release"
+2. "Choose a tag" > neu eintippen:  hub-v1.0.0   > Create new tag
+3. Titel: RE:F Hub v1.0.0
+4. dist\RE-F_Hub_Windows.zip (und ggf. RE-F_Hub_Setup.exe) in das Feld ziehen > Publish release.
+   WICHTIG: Der Dateiname muss genau RE-F_Hub_Windows.zip bleiben (die Download-Seite verlinkt ihn).
+
+Tools (fertige ZIPs liegen schon in dist\releases\):
+   Tag stemsplitter-v1.0.1   Datei StemSplitter-v1.0.1.zip
+   Tag bpm-rechner-v1.0.0    Datei BPM-Delay-Rechner-v1.0.0.zip
+   Bei Tool-Releases den Haken "Set as the latest release" ENTFERNEN.
+
+Neues Tool / neue Version spaeter:
+   py -3.10 tools\make_release.py --id ... (Beispiele oben in make_release.py)
+   -> ZIP in dist\releases, catalog.json wird automatisch angepasst
+   -> Release mit dem angezeigten Tag anlegen, ZIP hochladen
+   -> catalog.json committen + pushen (GitHub Desktop). Alle Hubs sehen das Update sofort.
+   Wer das Programm "gh" (GitHub CLI) installiert, haengt --upload an und spart sich den Release-Schritt.
+
+VST-Plugins (KickBassLink, Mix&Mastering, Spectrum Emitter):
+   Erst build.bat des Plugins, dann z. B.
+   py -3.10 tools\make_release.py --id kickbasslink --name KickBassLink --version 2.0.0 ^
+      --src "C:\Users\fat3m\Desktop\ClaudeAI-Expiriments\KickBassLink-v2" --type vst3 --vst3-from build ^
+      --daw fl ableton --category VST --summary "..."
+   Das Paket enthaelt nur die fertigen .vst3 + LIESMICH/CHANGELOG, keinen Quellcode.
+   Spectrum Emitter: KeyGen, Lizenzdateien und Admin-Versionen NICHT ins Paket legen.
+
+---------------------------------------------------------------
+TEIL D - Ko-fi (Spenden, 0 EUR moeglich)
+---------------------------------------------------------------
+1. ko-fi.com > Sign up (mit dem neuen Google-Konto moeglich). Seitenname z. B. "refrag".
+2. Settings > Payments: PayPal und/oder Stripe verbinden.
+   Spenden kosten bei Ko-fi keine Plattformgebuehr (nur PayPal/Stripe-Gebuehren).
+3. Deinen Link (z. B. https://ko-fi.com/refrag) in catalog\catalog.json bei "kofi" eintragen,
+   committen + pushen. Hub und Download-Seite nutzen ihn sofort.
+So funktioniert "0 EUR": Download ist immer kostenlos. Im Dialog waehlt man einen Betrag;
+bei 0 startet nur der Download, bei mehr oeffnet sich zusaetzlich Ko-fi (Betrag dort eingeben).
+
+---------------------------------------------------------------
+TEIL E - LinkedIn
+---------------------------------------------------------------
+Link zum Teilen:  https://refragment2-lab.github.io/ref-hub/
+- Profil > "Abschnitt hinzufuegen" > Empfohlen (Featured) > Link > obige Adresse.
+- Beitrag (Vorschlag, anpassen):
+
+  DE: Ich habe RE:F Hub veroeffentlicht – eine kostenlose Windows-App, die meine Tools fuer
+  Musikproduktion an einem Ort sammelt: StemSplitter (KI-Stems + MIDI fuer FL Studio),
+  BPM-Delay-Rechner und bald meine VST-Plugins. Installieren, Updates, Fehlersuche – alles in
+  einer App, mit eigenen Pfaden fuer jedes Setup. Ableton-Support ist in Arbeit.
+  Download (kostenlos, Spende freiwillig): https://refragment2-lab.github.io/ref-hub/
+  #FLStudio #MusicProduction #AbletonLive #AudioPlugins #OpenSource
+
+  EN: I just released RE:F Hub – a free Windows app that bundles my music production tools:
+  StemSplitter (AI stems + MIDI for FL Studio), a BPM/delay calculator and soon my VST plugins.
+  Install, update and troubleshoot in one place, with custom paths for any setup. Ableton next.
+  Free download (donations optional): https://refragment2-lab.github.io/ref-hub/
+
+---------------------------------------------------------------
+TEIL F - Windows-Warnung (SmartScreen)
+---------------------------------------------------------------
+Nicht signierte EXEs zeigen beim ersten Start "Der Computer wurde durch Windows geschuetzt".
+Das steht auf der Download-Seite erklaert. Spaeter abschaffen:
+- SignPath Foundation (kostenlos fuer offene Projekte auf GitHub, Antrag noetig) oder
+- Azure Trusted Signing (ca. 10 USD/Monat).

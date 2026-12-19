@@ -1,0 +1,10 @@
+.venv*/
+build/
+dist/
+__pycache__/
+*.pyc
+build_log.txt
+*.spec
+*_log.txt
+start_log.txt
+RE-F_Hub_Fehler.txt
