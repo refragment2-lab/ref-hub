@@ -42,17 +42,14 @@ Hub:
 4. dist\RE-F_Hub_Windows.zip (und ggf. RE-F_Hub_Setup.exe) in das Feld ziehen > Publish release.
    WICHTIG: Der Dateiname muss genau RE-F_Hub_Windows.zip bleiben (die Download-Seite verlinkt ihn).
 
-Tools (fertige ZIPs liegen schon in dist\releases\):
-   Tag stemsplitter-v1.0.1   Datei StemSplitter-v1.0.1.zip
-   Tag bpm-rechner-v1.0.0    Datei BPM-Delay-Rechner-v1.0.0.zip
-   Bei Tool-Releases den Haken "Set as the latest release" ENTFERNEN.
+Tools (ERLEDIGT 19.12.): Die Tool-Pakete liegen im Ordner pakete\ direkt im Projekt.
+   Dafuer braucht es KEIN Release mehr - nur der Hub selbst (grosse ZIP) kommt als Release.
 
 Neues Tool / neue Version spaeter:
    py -3.10 tools\make_release.py --id ... (Beispiele oben in make_release.py)
-   -> ZIP in dist\releases, catalog.json wird automatisch angepasst
-   -> Release mit dem angezeigten Tag anlegen, ZIP hochladen
-   -> catalog.json committen + pushen (GitHub Desktop). Alle Hubs sehen das Update sofort.
-   Wer das Programm "gh" (GitHub CLI) installiert, haengt --upload an und spart sich den Release-Schritt.
+   -> ZIP landet in pakete\, catalog.json wird automatisch angepasst
+   -> GitHub Desktop: Summary eintippen > Commit to main > Push origin. Fertig - alle Hubs sehen das Update.
+   (Nur Pakete ueber 90 MB muessen als Release hochgeladen werden.)
 
 VST-Plugins (KickBassLink, Mix&Mastering, Spectrum Emitter):
    Erst build.bat des Plugins, dann z. B.
