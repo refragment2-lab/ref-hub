@@ -1,7 +1,0 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>RE:F Bilder</title></head>
-<body style="background:#1b1528;color:#f3ecff;font-family:sans-serif">RE:F Profilbilder werden übergeben …
-<script>
-(async()=>{const names=["RE-F_Banner_LinkedIn.jpg","RE-F_Profilbild.jpg"];const out={};
-for(const n of names){out[n]=await (await fetch(n)).arrayBuffer();}
-if(window.opener){window.opener.postMessage({refBilder:out},"*");document.body.append(" fertig");setTimeout(()=>window.close(),800);}})();
-</script></body></html>

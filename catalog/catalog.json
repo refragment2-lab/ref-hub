@@ -13,22 +13,23 @@
     {
       "id": "stemsplitter",
       "name": "StemSplitter",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "type": "portable",
       "package": {
-        "url": "https://raw.githubusercontent.com/refragment2-lab/ref-hub/main/pakete/StemSplitter-v1.0.1.zip",
-        "file": "StemSplitter-v1.0.1.zip",
-        "sha256": "30f479549792e75cf34592da8ad9f656c9c3d034e8657909a1dcd55a5378ba83",
-        "size": 20722
+        "url": "https://raw.githubusercontent.com/refragment2-lab/ref-hub/main/pakete/StemSplitter-v1.1.0.zip",
+        "file": "StemSplitter-v1.1.0.zip",
+        "sha256": "f4a84855c02c1ef6046317d4d9f78f799a0819125727ce8b5ebb54c57c2696aa",
+        "size": 40941
       },
-      "released": "2026-12-18",
+      "released": "2026-12-19",
       "start": "START_StemSplitter.bat",
       "setup": "INSTALL_StemSplitter.bat",
-      "summary": "Zerlegt WAV/MP3 per KI in 6 Spuren, Kick/Snare/HiHat-Pattern und MIDI je Spur – fertig für FL Studio. Läuft offline.",
+      "summary": "Zerlegt WAV/MP3 per KI in 6 Spuren, Kick/Snare/HiHat-Pattern und MIDI je Spur – fertig für FL Studio und als Ableton-Live-12-Set. Läuft offline.",
       "category": "Tool",
-      "changelog": "v1.0.1 (2026-12-18)\n- Installer findet Python auch ohne \"py\"-Befehl (Benutzer-/Programmordner) und bietet\n  automatische Installation von Python 3.10 per winget an (nach J).",
+      "changelog": "v1.1.0 (2026-12-19)\n- NEU: Ableton-Live-12-Set (.als) mit allen Stems und MIDI-Spuren im Arrangement, Tempo gesetzt (Beta).\n- Info-Datei heisst jetzt INFO_und_Import.txt.",
       "daw": [
         "fl",
+        "ableton",
         "windows"
       ],
       "requires": [
@@ -49,7 +50,8 @@
         "drums",
         "vocals",
         "acapella",
-        "instrumental"
+        "instrumental",
+        "ableton"
       ],
       "platz_gb": 6
     },
@@ -80,6 +82,35 @@
         "tempo",
         "ms"
       ]
+    },
+    {
+      "id": "ref-ableton-tools",
+      "name": "RE:F Ableton-Tools",
+      "version": "1.0.0",
+      "type": "portable",
+      "package": {
+        "url": "https://raw.githubusercontent.com/refragment2-lab/ref-hub/main/pakete/REF-Ableton-Tools-v1.0.0.zip",
+        "file": "REF-Ableton-Tools-v1.0.0.zip",
+        "sha256": "21cce9b34eb7bc507acb0b09d42645e8df5acdfd98885837ee6f6793869fb716",
+        "size": 10202
+      },
+      "released": "2026-12-19",
+      "start": "INSTALL_in_Ableton.bat",
+      "summary": "Max-for-Live-Gerät „RE:F Delay-Zeit“: Delay-/Reverb-Zeiten in ms, folgt dem Live-Tempo (normal, punktiert, Triole). Beta.",
+      "category": "Ableton",
+      "changelog": "v1.0.0 (2026-12-19)\n- Erste Version (Beta): RE:F Delay-Zeit (.amxd), Installer in die User Library, Testliste.",
+      "daw": [
+        "ableton"
+      ],
+      "icon": "icons/ref-ableton-tools.png",
+      "tags": [
+        "ableton",
+        "max for live",
+        "m4l",
+        "delay",
+        "tempo"
+      ],
+      "platz_gb": 0.01
     },
     {
       "id": "kickbasslink",
